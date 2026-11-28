@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eket Economy Summit</title>
+  <meta name="description" content="Eket Economy Summit - reserve your seat today." />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { 50: "#f0fdf4", 100: "#dcfce7", 200: "#bbf7d0", 400: "#4ade80", 500: "#22c55e", 600: "#16a34a", 700: "#15803d", 800: "#166534", 900: "#14532d" } },
+          fontFamily: { sans: ['"Open Sans"', "sans-serif"], display: ["Montserrat", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    .marquee {
+      display: flex;
+      width: max-content;
+      animation: scroll 30s linear infinite;
+    }
+
+    .marquee:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: .75rem;
+      padding: .7rem .9rem;
+      font-size: .95rem;
+      background: #fff;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, .2);
+    }
+
+    .label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: .3rem;
+    }
+
+    .modal-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-white antialiased">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-b border-brand-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="logo.svg" alt="Eket Economy Summit logo" class="h-10 w-10 md:h-12 md:w-12" />
+        <span class="font-display font-extrabold leading-tight text-brand-800 text-sm md:text-base">
+          EKET ECONOMY<br /><span class="text-brand-600">SUMMIT</span>
+        </span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-gray-700">
+        <a class="hover:text-brand-600" href="#about">About</a>
+        <a class="hover:text-brand-600" href="#host">Host</a>
+        <a class="hover:text-brand-600" href="#speakers">Speakers</a>
+        <a class="hover:text-brand-600" href="#sponsor">Sponsor</a>
+        <a class="hover:text-brand-600" href="#feedback">Feedback</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button data-open-modal
+          class="bg-brand-600 hover:bg-brand-700 text-white font-display font-bold text-xs md:text-sm px-4 md:px-6 py-2.5 rounded-full shadow transition">
+          Seat Reservation
+        </button>
+        <button id="menuBtn" class="lg:hidden p-2 rounded-lg text-brand-800" aria-label="Menu">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu"
+      class="hidden lg:hidden bg-white border-t border-brand-100 px-6 py-4 space-y-3 text-sm font-semibold">
+      <a class="block" href="#about">About</a>
+      <a class="block" href="#host">Host</a>
+      <a class="block" href="#speakers">Speakers</a>
+      <a class="block" href="#sponsor">Sponsor</a>
+      <a class="block" href="#feedback">Feedback</a>
+    </div>
+  </header>
+
+  <main class="pt-16 md:pt-20">
+
+    <!-- ================= HERO ================= -->
+    <section id="home" class="relative bg-brand-900 text-white overflow-hidden">
+      <img id="heroImg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30" onerror="this.remove()" />
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-900 via-brand-800/90 to-brand-600/60"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 text-center">
+        <p
+          class="inline-block bg-white/15 border border-white/30 rounded-full px-4 py-1 text-xs md:text-sm font-semibold tracking-wide mb-5">
+          Akwa Ibom State, Nigeria</p>
+        <h1 id="eventTitle"
+          class="font-display font-black uppercase leading-[1.05] text-4xl sm:text-6xl lg:text-8xl tracking-tight"></h1>
+        <p id="eventTheme" class="mt-5 text-brand-100 text-base md:text-xl max-w-3xl mx-auto"></p>
+
+        <!-- Countdown -->
+        <div id="countdown" class="mt-10 grid grid-cols-4 gap-2 sm:gap-5 max-w-2xl mx-auto">
+          <div class="bg-white text-brand-800 rounded-2xl py-4 shadow-lg">
+            <div id="cd-d" class="font-display font-black text-3xl sm:text-5xl">00</div>
+            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider">Days</div>
+          </div>
+          <div class="bg-white text-brand-800 rounded-2xl py-4 shadow-lg">
+            <div id="cd-h" class="font-display font-black text-3xl sm:text-5xl">00</div>
+            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider">Hours</div>
+          </div>
+          <div class="bg-white text-brand-800 rounded-2xl py-4 shadow-lg">
+            <div id="cd-m" class="font-display font-black text-3xl sm:text-5xl">00</div>
+            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider">Minutes</div>
+          </div>
+          <div class="bg-white text-brand-800 rounded-2xl py-4 shadow-lg">
+            <div id="cd-s" class="font-display font-black text-3xl sm:text-5xl">00</div>
+            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider">Seconds</div>
+          </div>
+        </div>
+        <p id="cdEnded" class="hidden mt-8 font-display font-extrabold text-2xl">The summit is live / has ended. Thank
+          you!</p>
+
+        <!-- Date / time / venue -->
+        <div class="mt-10 grid md:grid-cols-3 gap-4 max-w-4xl mx-auto text-left">
+          <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
+            <p class="text-xs uppercase font-bold text-brand-200">Date</p>
+            <p id="evDate" class="font-semibold"></p>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
+            <p class="text-xs uppercase font-bold text-brand-200">Time</p>
+            <p id="evTime" class="font-semibold"></p>
+          </div>
+          <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
+            <p class="text-xs uppercase font-bold text-brand-200">Venue</p>
+            <p id="evVenue" class="font-semibold"></p>
+          </div>
+        </div>
+
+        <button data-open-modal
+          class="mt-10 bg-white text-brand-700 hover:bg-brand-100 font-display font-extrabold px-8 py-4 rounded-full shadow-xl transition text-sm md:text-base">
+          Reserve Your Seat Now
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= MEDIA (large image + video) ================= -->
+    <section id="about" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <h2 class="font-display font-extrabold text-3xl md:text-5xl text-brand-800">About the Summit</h2>
+          <div class="h-1.5 w-20 bg-brand-600 rounded mx-auto mt-4"></div>
+          <p class="mt-5 max-w-3xl mx-auto text-gray-600">Watch the highlights and see what Eket Economy Summit is all
+            about. Bring your ideas, your business and your network.</p>
+        </div>
+        <div class="grid lg:grid-cols-5 gap-6 items-start">
+          <div id="videoBox" class="lg:col-span-3 aspect-video rounded-3xl overflow-hidden shadow-xl bg-brand-900">
+          </div>
+          <div id="galleryBox" class="lg:col-span-2 grid grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOST ================= -->
+    <section id="host" class="py-16 md:py-24 bg-brand-50">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <h2 class="font-display font-extrabold text-3xl md:text-5xl text-brand-800">Event Host</h2>
+        <div class="h-1.5 w-20 bg-brand-600 rounded mx-auto mt-4 mb-10"></div>
+        <div id="hostBox"
+          class="bg-white rounded-3xl shadow-lg p-8 md:p-10 flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SPEAKERS ================= -->
+    <section id="speakers" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12">
+          <h2 class="font-display font-extrabold text-3xl md:text-5xl text-brand-800">Our Speakers</h2>
+          <div class="h-1.5 w-20 bg-brand-600 rounded mx-auto mt-4"></div>
+        </div>
+        <div id="speakerGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ================= SPONSOR FORM ================= -->
+    <section id="sponsor" class="py-16 md:py-24 bg-brand-800 text-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-8">
+          <h2 class="font-display font-extrabold text-3xl md:text-5xl">Become a Sponsor</h2>
+          <p class="mt-4 text-brand-100">Partner with us and put your brand in front of Eket's business leaders.</p>
+        </div>
+        <form id="sponsorForm"
+          class="bg-white text-gray-800 rounded-3xl p-6 md:p-8 shadow-2xl grid sm:grid-cols-2 gap-4">
+          <div><label class="label">Company name</label><input name="company" required class="field" /></div>
+          <div><label class="label">Contact person</label><input name="contact_person" required class="field" /></div>
+          <div><label class="label">Email</label><input type="email" name="email" required class="field" /></div>
+          <div><label class="label">Phone</label><input type="tel" name="phone" required class="field" /></div>
+          <div class="sm:col-span-2"><label class="label">Sponsorship package</label>
+            <select name="package" class="field">
+              <option>Platinum</option>
+              <option>Gold</option>
+              <option>Silver</option>
+              <option>Exhibition Booth</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2"><label class="label">Message</label><textarea name="message" rows="3"
+              class="field"></textarea></div>
+          <button
+            class="sm:col-span-2 bg-brand-600 hover:bg-brand-700 text-white font-display font-bold py-3 rounded-xl transition">Submit
+            Sponsorship Request</button>
+          <p id="sponsorMsg" class="sm:col-span-2 text-sm font-semibold hidden"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= SPONSOR LOGOS CAROUSEL ================= -->
+    <section class="py-14 bg-white border-b border-brand-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center mb-8">
+        <h2 class="font-display font-extrabold text-2xl md:text-4xl text-brand-800">Our Sponsors</h2>
+      </div>
+      <div class="overflow-hidden">
+        <div id="sponsorTrack" class="marquee gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ================= FEEDBACK ================= -->
+    <section id="feedback" class="py-16 md:py-24 bg-brand-50">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-8">
+          <h2 class="font-display font-extrabold text-3xl md:text-5xl text-brand-800">Your Feedback</h2>
+          <p class="mt-3 text-gray-600">Tell us what you think about the summit or this website.</p>
+        </div>
+        <form id="feedbackForm" class="bg-white rounded-3xl p-6 md:p-8 shadow-lg space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="label">Full name</label><input name="full_name" required class="field" /></div>
+            <div><label class="label">Email</label><input type="email" name="email" class="field" /></div>
+          </div>
+          <div><label class="label">Rating</label>
+            <select name="rating" class="field">
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Very good</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Poor</option>
+            </select>
+          </div>
+          <div><label class="label">Your feedback</label><textarea name="message" rows="4" required
+              class="field"></textarea></div>
+          <button
+            class="w-full bg-brand-600 hover:bg-brand-700 text-white font-display font-bold py-3 rounded-xl transition">Send
+            Feedback</button>
+          <p id="feedbackMsg" class="text-sm font-semibold hidden"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-brand-900 text-brand-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-3 mb-3"><img src="logo.svg" class="h-11 w-11" alt="" /><span
+            class="font-display font-extrabold text-white">EKET ECONOMY SUMMIT</span></div>
+        <p class="text-sm">Connecting people, business and opportunity in Eket, Akwa Ibom State.</p>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-white mb-3">Quick Links</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#about" class="hover:text-white">About</a></li>
+          <li><a href="#speakers" class="hover:text-white">Speakers</a></li>
+          <li><a href="#sponsor" class="hover:text-white">Sponsor</a></li>
+          <li><a href="#feedback" class="hover:text-white">Feedback</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-white mb-3">Contact</h3>
+        <p id="ftEmail" class="text-sm"></p>
+        <p id="ftPhone" class="text-sm mt-1"></p>
+        <p id="ftVenue" class="text-sm mt-1"></p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs">&copy; <span id="yr"></span> Eket Economy Summit. All
+      rights reserved.</div>
+  </footer>
+
+  <!-- ================= RESERVATION MODAL ================= -->
+  <div id="modal"
+    class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center bg-black/60 p-3 overflow-y-auto"
+    role="dialog" aria-modal="true">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl my-6 relative">
+      <div class="bg-brand-700 text-white rounded-t-3xl px-6 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-3"><img src="logo.svg" class="h-10 w-10" alt="" />
+          <h3 class="font-display font-extrabold text-lg md:text-xl">Seat Reservation</h3>
+        </div>
+        <button id="closeModal" class="text-3xl leading-none hover:text-brand-200" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="reserveForm" class="p-6 grid sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2"><label class="label">Full name</label><input name="full_name" required
+            class="field" /></div>
+        <div><label class="label">Title</label>
+          <select name="title" required class="field">
+            <option value="">Select title</option>
+            <option>Mr</option>
+            <option>Mrs</option>
+            <option>Miss</option>
+            <option>Ms</option>
+            <option>Dr</option>
+            <option>Prof</option>
+            <option>Engr</option>
+            <option>Barr</option>
+            <option>Pastor</option>
+            <option>Chief</option>
+            <option>Hon</option>
+            <option>Rev</option>
+            <option>Alhaji</option>
+            <option>Dcn</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div><label class="label">Age</label><input type="number" name="age" min="10" max="120" required
+            class="field" /></div>
+        <div><label class="label">Email (Gmail preferred)</label><input type="email" name="email" required class="field"
+            placeholder="you@gmail.com" /></div>
+        <div><label class="label">Phone number</label><input type="tel" name="phone" required class="field"
+            placeholder="080..." /></div>
+        <div><label class="label">Organization you work for</label><input name="organization" required class="field" />
+        </div>
+        <div><label class="label">Position</label><input name="position" required class="field" /></div>
+        <div class="sm:col-span-2"><label class="label">Address</label><input name="address" required class="field" />
+        </div>
+        <div class="sm:col-span-2"><label class="label">Why do you want to attend? (optional)</label><textarea
+            name="message" rows="3" class="field"></textarea></div>
+        <button id="reserveBtn"
+          class="sm:col-span-2 bg-brand-600 hover:bg-brand-700 text-white font-display font-bold py-3 rounded-xl transition">Submit
+          Reservation</button>
+        <p id="reserveErr" class="sm:col-span-2 text-sm font-semibold text-red-600 hidden"></p>
+      </form>
+
+      <!-- Thank you screen -->
+      <div id="thanks" class="hidden p-8 text-center">
+        <div class="mx-auto h-20 w-20 rounded-full bg-brand-100 flex items-center justify-center mb-5">
+          <svg class="h-10 w-10 text-brand-600" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="font-display font-extrabold text-2xl text-brand-800 mb-3">Thank you for registering for Eket Economy
+          Summit!</h3>
+        <p class="text-gray-700">We will get back to you with a seat number when you are qualified.</p>
+        <p class="mt-3 font-bold text-brand-700">Always check your Gmail account for the TICKET with your SEAT NUMBER.
+        </p>
+        <button id="doneBtn"
+          class="mt-6 bg-brand-600 hover:bg-brand-700 text-white font-display font-bold px-8 py-3 rounded-full">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
