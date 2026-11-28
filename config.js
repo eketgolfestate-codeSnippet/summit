@@ -8,7 +8,7 @@ window.SITE = {
 
   // ---- Event details ----
   eventTitle: "Eket Economy Summit",
-  eventTheme: "Unlocking Opportunities. Building Wealth. Growing Eket.",
+  eventTheme: "THINK OUTSIDE THE BOX, CHANGING THE YOUTH NARRATIVE.",
   // ISO format, Nigeria time (WAT = +01:00)
   eventDate: "2027-03-20T09:00:00+01:00",
   eventDateText: "Saturday, 20 June 2027",
@@ -17,13 +17,13 @@ window.SITE = {
 
   // ---- Large media (put files in /images and /videos) ----
   heroImage: "images/IMG-20260730-WA0017.jpg",          // large banner image
-  gallery: ["images/IMG-20260730-WA0017.jpg", "images/g2.jpg", "images/g3.jpg"],
+  gallery: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP_P6Xa3A0b8bizUUaTOvt0CVkudFHTmgjP-dGYdHIng&s=10  ", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLFpgr8IZstwWrgJSRjsp-2yGoX9_ZnkSrqPr_qdNfVw&s=10", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDk0ot-wavbcHSPul2KCafrKm9_PELeeaJMdrwCAsgyw&s=10"],
   // Use an mp4 file path (videos/promo.mp4) OR a YouTube embed link
   video: { type: "youtube", src: "https://www.youtube.com/embed/do7dcgswais?", poster: "images/hero.jpg" },
   // video: { type: "file", src: "videos/promo.mp4", poster: "images/hero.jpg" },
 
   // ---- Host ----
-  host: { name: "Apex Justin", position: "Managing Director, Eket Golf Estate", photo: "images/WhatsApp Image 2026-11-23 at 16.39.28.jpeg" },
+  host: { name: "NO NAME", position: "Managing Director, Company A", photo: "images/WhatsApp Ima" },
 
   // ---- Speakers ----
   speakers: [
