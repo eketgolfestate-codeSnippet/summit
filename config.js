@@ -8,13 +8,27 @@ window.SITE = {
 
   // ---- Event details ----
   eventTitle: "Eket Economy Summit",
-  eventTheme: "THINK OUTSIDE THE BOX, CHANGING THE NARRATIVE.",
+  eventTheme: "THINKING OUTSIDE THE BOX, AND CHANGING THE NARRATIVE.",
   // ISO format, Nigeria time (WAT = +01:00)
-  eventDate: "2027-03-20T09:00:00+01:00",
-  eventDateText: "Saturday, 20 June 2027",
-  eventTimeText: "9:00 AM - 5:00 PM (WAT)",
+  eventDate: "2027-07-30T10:00:00+01:00",
+  eventDateText: "Friday, 30 July 2027",
+  eventTimeText: "10:00 AM - 1:00 PM (WAT)",
   venue: "Villa Marina Hotel, Eket, Akwa Ibom State, Nigeria",
 
+    sessions: [
+    {
+      name: "Morning Session",
+      date: "Friday, 30 July 2027",
+      time: "10:00 AM - 1:00 PM",
+      venue: "Conference /round table and engagement. Villa Marina Hotel, Eket, Akwa Ibom State"
+    },
+    {
+      name: "Evening Session",
+      date: "Friday, 30 July 2027",
+      time: "6:00 PM - 9:00 PM",
+      venue: " Dinner & meet and greet(connect). Villa Marina Hotel, Eket, Akwa Ibom State"
+    }
+  ],
   // ---- Large media (put files in /images and /videos) ----
   heroImage: "images/IMG-20260730-WA0017.jpg",          // large banner image
   gallery: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP_P6Xa3A0b8bizUUaTOvt0CVkudFHTmgjP-dGYdHIng&s=10  ", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLFpgr8IZstwWrgJSRjsp-2yGoX9_ZnkSrqPr_qdNfVw&s=10", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDk0ot-wavbcHSPul2KCafrKm9_PELeeaJMdrwCAsgyw&s=10"],

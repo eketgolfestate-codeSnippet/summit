@@ -29,9 +29,29 @@
   // ---------- Fill content ----------
   $("eventTitle").textContent = S.eventTitle;
   $("eventTheme").textContent = S.eventTheme;
-  $("evDate").textContent = S.eventDateText;
-  $("evTime").textContent = S.eventTimeText;
-  $("evVenue").textContent = S.venue;
+  // Event sessions
+  S.sessions.forEach((s) => {
+    const block = document.createElement("div");
+    block.innerHTML = `
+    <h3 class="font-display font-extrabold text-xl md:text-2xl mb-3 flex items-center gap-3">
+      <span class="h-1 w-8 bg-brand-400 rounded"></span>${s.name}
+    </h3>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
+        <p class="text-xs uppercase font-bold text-brand-200">Date</p>
+        <p class="font-semibold">${s.date}</p>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
+        <p class="text-xs uppercase font-bold text-brand-200">Time</p>
+        <p class="font-semibold">${s.time}</p>
+      </div>
+      <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
+        <p class="text-xs uppercase font-bold text-brand-200">Venue</p>
+        <p class="font-semibold">${s.venue}</p>
+      </div>
+    </div>`;
+    $("sessions").appendChild(block);
+  });
   $("ftEmail").textContent = S.contact.email;
   $("ftPhone").textContent = S.contact.phone;
   $("ftVenue").textContent = S.venue;
