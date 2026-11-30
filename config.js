@@ -8,7 +8,7 @@ window.SITE = {
 
   // ---- Event details ----
   eventTitle: "Eket Economy Summit",
-  eventTheme: "THINK OUTSIDE THE BOX, CHANGING THE YOUTH NARRATIVE.",
+  eventTheme: "THINK OUTSIDE THE BOX, CHANGING THE NARRATIVE.",
   // ISO format, Nigeria time (WAT = +01:00)
   eventDate: "2027-03-20T09:00:00+01:00",
   eventDateText: "Saturday, 20 June 2027",
