@@ -20,13 +20,13 @@ window.SITE = {
       name: "Morning Session",
       date: "Friday, 30 July 2027",
       time: "10:00 AM - 1:00 PM",
-      venue: "Conference /round table and engagement. Villa Marina Hotel, Eket, Akwa Ibom State"
+      venue: "Villa Marina Hotel, Eket, Akwa Ibom State"
     },
     {
       name: "Evening Session",
       date: "Friday, 30 July 2027",
       time: "6:00 PM - 9:00 PM",
-      venue: " Dinner & meet and greet(connect). Villa Marina Hotel, Eket, Akwa Ibom State"
+      venue: "Villa Marina Hotel, Eket, Akwa Ibom State"
     }
   ],
   // ---- Large media (put files in /images and /videos) ----
