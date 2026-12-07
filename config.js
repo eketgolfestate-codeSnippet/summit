@@ -25,7 +25,7 @@ window.SITE = {
     {
       name: "Evening Session",
       date: "Friday, 30 July 2027",
-      time: "6:00 PM - 9:00 PM",
+      time: "6:00 PM - 9:00 PM (Conference/Dinner/Connect)",
       venue: "Villa Marina Hotel, Eket, Akwa Ibom State"
     }
   ],
@@ -59,5 +59,5 @@ window.SITE = {
     { name: "Sponsor Six",   logo: "images/sponsors/s6.png" }
   ],
 
-  contact: { email: "info@eketeconomysummit.com", phone: "+234 800 000 0000" }
+  contact: { email: "info@eketeconomysummit.com", phone: "+234 9048200008" }
 };
